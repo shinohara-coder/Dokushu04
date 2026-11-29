@@ -6,21 +6,31 @@ namespace Pro14
     {
         static void Main(string[] args)
         {
-            //var bs = from b in AppTables.Books
-            //         where b.Price < 3000
-            //         select new { Title = b.Title, Price = b.Price, Isbn = b.Isbn };
+            var bs = from b in AppTables.Books
+                     join r in AppTables.Reviews on b.Isbn equals r.Isbn
+                     select new
+                     {
+                         Title = b.Title,
+                         Isbn = b.Isbn,
+                         Reviewer = r.Name,
+                         Body = r.Body
+                     };
 
-            var bs = AppTables.Books
-                .Select(b => new
-                {
-                    ShortTitle = b.Title.Substring(0, 5),
-                    DiscountPrice = b.Price * 0.9,
-                    Released = (b.Published <= DateTime.Now ? "発売中" : "発売予定")
-                });
+            //var bs = AppTables.Books
+            //    .GroupBy(b => new
+            //    {
+            //        PublishYear = b.Published.Year,
+            //        PublishMonth = b.Published.Month
+            //    })
+            //    .OrderBy(pubs => pubs.Key.PublishYear)
+            //    .ThenBy(pubs => pubs.Key.PublishMonth);
+
 
             foreach (var b in bs)
             {
-                WriteLine(b);
+                WriteLine($"[{b.Title} {b.Isbn}] ({b.Reviewer})");
+                WriteLine($"{b.Body}");
+                WriteLine("----------");
             }
         }
     }

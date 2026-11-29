@@ -36,7 +36,7 @@
                     Title="独習PHP",
                     Price=3740,
                     Publisher="翔泳社",
-                    Published=new DateTime(2021,6,14)
+                    Published=new DateTime(2027,6,14)
                 },
                 new Book {
                     Isbn = "978-4-7981-6884-5",
