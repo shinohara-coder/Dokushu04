@@ -1,30 +1,31 @@
-﻿using System.Text.RegularExpressions;
-using static System.Console;
+﻿using static System.Console;
 
 namespace Pro15
 {
     internal partial class MyPartialMethod
     {
-        static partial void Log();
         static void Main(string[] args)
         {
-            Log();
+            var t1 = new Thread(Count);
+            var t2 = new Thread(Count);
+            var t3 = new Thread(Count);
+
+            t1.Start(1);
+            t2.Start(2);
+            t3.Start(3);
+
+            t1.Join();
+            t2.Join();
+            t3.Join();
+            WriteLine("すべての処理が終了しました。");
+        }
+
+        static void Count(object? n)
+        {
+            for (int i = 0; i < 50; i++)
+            {
+                WriteLine($"Thread{n}: {i}");
+            }
         }
     }
-
-    //internal partial class MyPartialMethod
-    //{
-    //    static partial void Log()
-    //    {
-    //        WriteLine("ログを記録しました。");
-    //    }
-    //}
-
-    //internal class DelegeteMulti
-    //{
-    //    static void Main(string[] args)
-    //    {
-            
-    //    }
-    //}
 }
