@@ -12,17 +12,18 @@ namespace Pro16.Util
 
             //t1.Wait();
             //t2.Wait();
-            //t3.Wait();
+            t3.Wait();
 
-            t1.Wait(500);
-            Task.WaitAny(t1, t2, t3);
+            //t1.Wait(500);
+            //Task.WaitAny(t1, t2, t3);
+            //Task.WaitAll(t1, t2, t3);
 
             WriteLine("すべての処理を終了しました。");
         }
 
         static void Count(int n)
         {
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 500; i++)
             {
                 WriteLine($"Task{n}: {i}");
             }

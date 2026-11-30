@@ -1,26 +1,38 @@
 ﻿global using static System.Console;
 
 namespace Pro18
-{   
-    internal class MyGeneics<T> where T:IComparable<T>
+{
+    internal class LockBasic
     {
-        public int Hoge(T x, T y)
-        {
-            return x.CompareTo(y);
-        }
-    }
-    internal class NameOfNull
-    {
+        object lockObj = new object();
+        public int Count { get; private set; } = 0;
+
+
         static void Main(string[] args)
         {
-            var m = new MyGeneics<string>();
-            WriteLine(m.Hoge("あいう", "あいう"));
-            WriteLine(m.Hoge("あいう", "あいお"));
-            WriteLine(m.Hoge("あいう", "CVD"));
+            const int TaskNum = 500000;
+            var ts = new Task[TaskNum];
+            var tb = new LockBasic();
 
-            var i = new MyGeneics<int>();
-            WriteLine(i.Hoge(100, 101));
-            WriteLine(i.Hoge(100, 100));
+            for (var i = 0; i < TaskNum; i++)
+            {
+                ts[i] = Task.Run(() => tb.Increment());
+            }
+
+            for (var i = 0; i < TaskNum; i++)
+            {
+                ts[i].Wait();
+            }
+
+            WriteLine(tb.Count);
+        }
+
+        internal void Increment()
+        {
+            lock (lockObj)
+            {
+                this.Count++;
+            }
         }
     }
 }
