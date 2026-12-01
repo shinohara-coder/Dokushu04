@@ -2,20 +2,27 @@
 
 namespace Pro19
 {
-    internal class MyGeneics<T> where T : new()
-    {
-        public void Hoge()
-        {
-            var value = new T();
-        }
-    }
-
-    internal class PassArray
+    internal class AsyncBasic
     {
         static void Main(string[] args)
         {
-            var m = new MyGeneics<int>();
-            WriteLine(m.Equals(100));
+            Task t = RunAsync();
+            WriteLine("...他の処理...");
+            t.Wait();
+        }
+
+        static async Task RunAsync()
+        {
+            await Task.Run(() => Count(1));
+            WriteLine("処理が完了しました。");
+        }
+
+        static void Count(int n)
+        {
+            for (int i = 0; i < 50; i++)
+            {
+                WriteLine($"Task{n}: {i}");
+            }
         }
     }
 }

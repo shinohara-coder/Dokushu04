@@ -5,7 +5,8 @@ namespace Pro18
     internal class LockBasic
     {
         object lockObj = new object();
-        public int Count { get; private set; } = 0;
+        //public int Count { get; private set; } = 0;
+        public volatile int Count = 0;
 
 
         static void Main(string[] args)
