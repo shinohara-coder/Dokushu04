@@ -1,23 +1,34 @@
 ﻿global using static System.Console;
+using System.Diagnostics;
 
 namespace Pro20
 {
-    internal class ModuleInit
+    internal class AsyncReturn
     {
         static void Main(string[] args)
         {
-            //try
-            //{
-            //    object[] list = new string[10];
-            //    list[0] = 100;
-            //    WriteLine(list[0]);
-            //}
-            //catch (ArrayTypeMismatchException ex)
-            //{
-            //    WriteLine(ex.Message);
-            //}
+            Task<TimeSpan> t = RunAsync();
+            while (!t.IsCompleted)
+            {
+                t.Wait(100);
+                Write(".");
+            }
+            WriteLine(t.Result);
+        }
 
-            //List<object> list = new List<string>();
+        static async Task<TimeSpan> RunAsync()
+        {
+            var watch = Stopwatch.StartNew();
+            await Task.Run(() =>
+            {
+                var result = "";
+                for (int i = 0; i < 100000; i++)
+                {
+                    result += "いろは";
+                }
+            });
+            watch.Stop();
+            return watch.Elapsed;
         }
     }
 }

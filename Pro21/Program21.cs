@@ -1,19 +1,26 @@
 ﻿global using static System.Console;
+using System.Net;
 
 namespace Pro21
 {
     internal class LambdaMember
     {
+        //static async Task Main(string[] args)
+        //{
+        //    var client = new HttpClient();
+        //    var result = await client.GetStringAsync("https://www.microsoft.com/ja-jp");
+        //    WriteLine(result);
+        //}
+
         static void Main(string[] args)
         {
-            var data = new[] { "C#", "Java", "Python" };
-            Array.Resize(ref data, 5);
-            data[3] = "C++";
-            data[4] = "Ruby";
-            foreach(var str in data)
+            var client = new WebClient();
+            client.DownloadStringCompleted += (sender, e) =>
             {
-                WriteLine(str);
-            }
+                WriteLine(e.Result);
+            };
+            client.DownloadStringAsync(new Uri("https://www.microsoft.com/ja-jp"));
+            ReadLine();
         }
     }
 }
