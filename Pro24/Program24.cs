@@ -3,47 +3,29 @@ using System.Runtime.Serialization;
 
 namespace Pro24
 {
-    internal class Person
-    {
-        public string FirstName { get; private set; }
-        public string LastName { get; private set; }
-        public int Age { get; private set; }
-
-        public Person(string firstName, string lastname, int age)
-        {
-            this.FirstName = firstName;
-            this.LastName = lastname;
-            this.Age = age;
-        }
-
-        public void Deconstruct(out string firstName)
-        {
-            firstName = this.FirstName;
-        }
-
-        public void Deconstruct(out string firstName, out string lastName)
-        {
-            firstName = this.FirstName;
-            lastName = this.LastName;
-        }
-
-        public void Deconstruct(out string firstName, out string lastName, out int age)
-        {
-            firstName = this.FirstName;
-            lastName = this.LastName;
-            age = this.Age;
-        }
-    }
-
     internal class PassBasic
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            var p = new Person("太郎", "麻生", 85);
-            //var (fn,ln,age) = p;
-            //Write($"「名前：{fn}」 「姓：{ln}」 「年齢：{age}」");
-            var fn = p;
-            WriteLine(fn);
+            WriteLine($"1. 開始 (スレッド:{Environment.CurrentManagedThreadId})");
+
+            //Task task = HeavyWorkAsync();
+            await HeavyWorkAsync();
+
+            WriteLine($"3. Main側で別の作業中... (スレッド:{Environment.CurrentManagedThreadId})");
+
+            //await task;
+
+            WriteLine($"5. すべて終了 (スレッド:{Environment.CurrentManagedThreadId})");
+        }
+
+        static async Task HeavyWorkAsync()
+        {
+            WriteLine($"2. 重い処理を開始 (スレッド:{Environment.CurrentManagedThreadId})");
+
+            await Task.Delay(3000);
+
+            WriteLine($"4. 重い処理が完了 (スレッド:{Environment.CurrentManagedThreadId})");
         }
     }
 }
