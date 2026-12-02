@@ -1,48 +1,34 @@
 ﻿global using static System.Console;
 
 namespace Pro22
-{
-    internal class Person
+{    
+    internal class AsyncStream
     {
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-
-        public Person(string firstName,string lastName)
+        static async Task Main(string[] args)
         {
-            this.FirstName = firstName;
-            this.LastName = lastName;
-        }
-
-        public override bool Equals(object? obj)
-        {
-            if (Object.ReferenceEquals(this, obj))
+            var results = fetchAsync();
+            await foreach(var result in results)
             {
-                return true;
+                WriteLine(result.Substring(0, 500));
+                WriteLine("\n-------------------------------------------------------------------------------------------------------\n");
             }
+        }
 
-            if (obj == null || this.GetType() != obj.GetType())
+        private static async IAsyncEnumerable<string> fetchAsync()
+        {
+            var list = new[]
             {
-                return false;
+                "https://www.microsoft.com/ja-jp",
+                "https://www.berry.co.jp/",
+                "https://www.fromsoftware.jp/"
+            };
+
+            var client = new HttpClient();
+            foreach(var url in list)
+            {
+                var result = await client.GetStringAsync(url);
+                yield return result;
             }
-
-            return obj is Person p &&
-                this.FirstName == p.FirstName &&
-                this.LastName == p.LastName;
-        }
-
-        public override int GetHashCode()
-        {
-            return this.FirstName.GetHashCode() ^ this.LastName.GetHashCode();
-        }
-    }
-    
-    internal class IteratorBasic
-    {
-        static void Main(string[] args)
-        {
-            var p = new Person("健太郎", "池谷");
-            var p2 = new Person("健太郎", "池谷");
-            WriteLine(p.Equals(p2));
         }
     }
 }
