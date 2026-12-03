@@ -3,19 +3,18 @@ using static System.Console;
 
 namespace SelfCSharp.Chap09.Priority1
 {
-    delegate void Process(string str);
-
-    internal class PassOut
+    internal class Program
     {
-        static void Run(string s)
+        
+        static async Task Main(string[] args)
         {
-            WriteLine($"{s}走ります。");
+            
         }
-        static void Main(string[] args)
+
+        static async Task<string> DownloadAsync(string name,int ms)
         {
-            //var p = new Process(Run);
-            Process p = Run;
-            p("とことこ");
+            await Task.Delay(ms);
+            return $"{name}の取得完了（{ms}ms）";
         }
     }
 }
