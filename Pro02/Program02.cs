@@ -1,41 +1,31 @@
 ﻿global using static System.Console;
-using System.Security.Cryptography;
+using System.Runtime.Serialization;
 
-namespace SelfCSharp.Chap09.Priority1
+namespace Pro24
 {
-    internal class Coordinate
+    internal class PassBasic
     {
-        public int X { get; set; }
-        public int Y { get; set; }
-
-        public Coordinate(int x, int y)
+        static async Task Main(string[] args)
         {
-            this.X = x;
-            this.Y = y;
+            WriteLine($"1. 開始 (スレッド:{Environment.CurrentManagedThreadId})");
+
+            Task task = HeavyWorkAsync();
+            //await HeavyWorkAsync();
+
+            WriteLine($"3. Main側で別の作業中... (スレッド:{Environment.CurrentManagedThreadId})");
+
+            await task;
+
+            WriteLine($"5. すべて終了 (スレッド:{Environment.CurrentManagedThreadId})");
         }
 
-        public static Coordinate operator ++(Coordinate c)
+        static async Task HeavyWorkAsync()
         {
-            //return new Coordinate(c.X + 1, c.Y + 1);
-            //return new Coordinate(c.X++, c.Y++);
-            return new Coordinate(++c.X, ++c.Y);
-        }
+            WriteLine($"2. 重い処理を開始 (スレッド:{Environment.CurrentManagedThreadId})");
 
-        public override string ToString()
-        {
-            return $"({this.X,3},{this.Y,3})";
-        }
-    }
-    internal class PassRefBasic
-    {
-        static void Main(string[] args)
-        {
-            var a = new Coordinate(10, 20);
-            var b = a++;
-            WriteLine(a);
-            WriteLine(b);
+            await Task.Delay(3000);
+
+            WriteLine($"4. 重い処理が完了 (スレッド:{Environment.CurrentManagedThreadId})");
         }
     }
 }
-
-

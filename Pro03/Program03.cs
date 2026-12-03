@@ -3,43 +3,21 @@ using static System.Console;
 
 namespace SelfCSharp.Chap09.Priority1
 {
-    internal class Coordinate
+    internal class Program
     {
-        public int X { get; set; }
-        public int Y { get; set; }
-
-        //public Coordinate() { }
-
-        public static bool operator true(Coordinate c)
+        static async Task Main(string[] args)
         {
-            return c.X >= 0 && c.Y >= 0;
+            WriteLine("計算を依頼します...");
+
+            int result = await GetDataAsync();
+
+            WriteLine($"受け取った結果: {result}");
         }
 
-        public static bool operator false(Coordinate c)
+        static async Task<int> GetDataAsync()
         {
-            return c.X < 0 || c.Y < 0;
-        }
-
-        public override string ToString()
-        {
-            return $"({this.X,3}, {this.Y,3})";
-        }
-    }
-
-    internal class PassRefReturn
-    {
-        static void Main(string[] args)
-        {
-            var c = new Coordinate() { X = 10, Y = 20 };
-
-            if (c)
-            {
-                WriteLine($"\"{nameof(c)}\"は真です。");
-            }
-            else
-            {
-                WriteLine($"\"{nameof(c)}\"は偽です。");
-            }
+            await Task.Delay(2000);
+            return 100;
         }
     }
 }
