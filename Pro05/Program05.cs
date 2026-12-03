@@ -4,44 +4,33 @@ using static System.Console;
 
 namespace SelfCSharp.Chap09.Priority1
 {
-    delegate void OutputProcess(string str);
-    delegate void Process(object obj);
-    internal class DelegateUse
+    internal class AsyncStream
     {
-        void ArrayWalk(string[] data,OutputProcess output)
+        static async Task Main(string[] args)
         {
-            foreach(var value in data)
+            var results = fetchAsync();
+            
+            await foreach (var result in results)
             {
-                output(value);
+                Console.WriteLine(result.Substring(0, 500));
+                Console.WriteLine("----------------------");
             }
         }
-
-        static void AddQuote(string data)
+        private static async IAsyncEnumerable<string> fetchAsync()
         {
-            WriteLine($" [{data}] ");
-        }
-        
-        static void Main(string[] args)
-        {
-            var data = new[] { "あかまきがみ", "あおまきがみ", "きまきがみ" };
-            var du = new DelegateUse();
-            var c = new Counter();
-            du.ArrayWalk(data, c.AddLength);
-            Process proc = WriteLine;
-            proc(c.Result);
+            var list = new[]
+            {
+                "https://www.microsoft.com/ja-jp",
+                "https://www.mitsubishicorp.com/jp/ja/",
+                "https://www.nintendo.com/jp/index.html"
+            };
 
-            du.ArrayWalk(data, AddQuote);
-            du.ArrayWalk(data, s => { WriteLine(s); });
-        }
-    }
-
-    internal class Counter
-    {
-        public int Result { get; private set; } = 0;
-
-        public void AddLength(string value)
-        {
-            Result += value.Length;
+            var client = new HttpClient();
+            foreach (var url in list)
+            {
+                var result = await client.GetStringAsync(url);
+                yield return result;
+            }
         }
     }
 }
