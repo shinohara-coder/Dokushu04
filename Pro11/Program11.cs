@@ -1,46 +1,33 @@
 ﻿global using static System.Console;
+using System.Diagnostics;
+using System.Text;
 
 namespace Pro12
 {
     internal class LambdaMember
     {
-        private int _value;
-
-        public LambdaMember() => WriteLine("constructor");
-
-        public LambdaMember(int value) => this._value = value;
-
-        public int Value
-        {
-            get => this._value;
-            set => this._value = value;
-        }
-
-        public DateTime Current => DateTime.Now;
-
-        public int this[int index] => this.Value * index;
-
-        public int Calculate() => this.Value * this.Value;
-
-        public static bool operator true(LambdaMember e) => e.Value == 0;
-        public static bool operator false(LambdaMember e) => e.Value != 0;
-
         static void Main(string[] args)
         {
-            var lm = new LambdaMember(2);
-
-            WriteLine(lm.Current);
-            WriteLine(lm[3]);
-            WriteLine(lm.Calculate());
-
-            if (lm)
+            var result = "";
+            Stopwatch st1 = new Stopwatch();
+            Stopwatch st2 = new Stopwatch();
+            st1.Start();
+            for (System.Int32 i = 0; i < 1e+5; i++)
             {
-                WriteLine($"{nameof(lm)}の値は真");
+                result += "いろは";
             }
-            else
+            st1.Stop();
+            WriteLine($"文字列連結1：{st1.Elapsed}");
+
+            var builder = new StringBuilder();
+            st2.Start();
+            for (int i = 0; i < 1e+5; i++)
             {
-                WriteLine($"{nameof(lm)}の値は偽");
+                builder.Append("いろは");
             }
+            var result2 = builder.ToString();
+            st2.Stop();
+            WriteLine($"文字列連結2：{st2.Elapsed}");
         }
     }
 }
