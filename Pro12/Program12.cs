@@ -6,16 +6,11 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            List<string> list = new List<string> { "からすなぜ鳴くの", "からすは山に",
-                 "可愛い七つの", "子があるからよ" };
-            //var result = list.ConvertAll(str => str.Substring(0, 5));
-            //result.ForEach(str => WriteLine(str));
-
-            //var result = list.Find(str => str.StartsWith("からす"));
-            //WriteLine(result);
-
-            var result = list.FindAll(str => str.StartsWith("からす"));
-            result.ForEach(str => WriteLine(str));
+            //WriteLine(3 / 4);
+            //WriteLine(3 / 4d);
+            //WriteLine(Math.Floor((0.7 + 0.1) * 10));
+            WriteLine(0.7 + 0.1);
+            WriteLine(0.7M + 0.1M);
         }
     }
 }
