@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.Text;
 
 namespace Pro12
 {
@@ -6,11 +7,13 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            //WriteLine(3 / 4);
-            //WriteLine(3 / 4d);
-            //WriteLine(Math.Floor((0.7 + 0.1) * 10));
-            WriteLine(0.7 + 0.1);
-            WriteLine(0.7M + 0.1M);
+            //System.String? str = null;
+            //str ??= "権兵衛";
+            //WriteLine(str);
+
+            string? value = null;
+            WriteLine(value ?? "規定値");
+            WriteLine(value == null ? "規定値" : value);
         }
     }
 }
