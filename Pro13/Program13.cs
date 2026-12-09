@@ -6,22 +6,13 @@ namespace Pro13
     {
         static void Main(string[] args)
         {
-            var list = new List<int> { 1, -15, 30, 60, -50, 40 };
-            list.RemoveAll(v => v < 0);
-            list.ForEach(v => WriteLine(v));
+            int i = System.Int32.MinValue;
+            WriteLine(Convert.ToString(i, 2));
+            WriteLine(Convert.ToString(i >> 5, 2));
 
-            //WriteLine(list.FindIndex(v => v < 0));
-            //WriteLine(list.FindLastIndex(v => v < 0));
-            //WriteLine(list.FindIndex(2, 3, v => v < 0));
-
-            //List<string> list = new List<string> { "からすなぜ鳴くの", "からすは山に",
-            //     "可愛い七つの", "子があるからよ" };
-            //var result = list.ConvertAll(str => str.Substring(0, 5));
-            //result.ForEach(str => WriteLine(str));
-
-            //WriteLine(list.Exists(str => str.Length >= 7));
-            //list.ForEach(str => WriteLine(str.Length));
-            //WriteLine(list.TrueForAll(str => str.Length < 10));
+            System.UInt32 m = (System.UInt32)i;
+            WriteLine(Convert.ToString(m, 2));
+            WriteLine($"{Convert.ToString(m >> 5, 2),32}");
         }
     }
 }
