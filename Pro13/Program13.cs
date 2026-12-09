@@ -2,17 +2,17 @@
 
 namespace Pro13
 {
-    internal class DelegateUse
+    internal class NameOfNull
     {
+        internal void Hoge(string? str)
+        {
+            throw new ArgumentNullException(nameof(str));
+        }
+        
         static void Main(string[] args)
         {
-            int i = System.Int32.MinValue;
-            WriteLine(Convert.ToString(i, 2));
-            WriteLine(Convert.ToString(i >> 5, 2));
-
-            System.UInt32 m = (System.UInt32)i;
-            WriteLine(Convert.ToString(m, 2));
-            WriteLine($"{Convert.ToString(m >> 5, 2),32}");
+            var nc = new NameOfNull();
+            nc.Hoge(null);
         }
     }
 }
