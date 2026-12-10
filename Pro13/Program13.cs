@@ -8,11 +8,22 @@ namespace Pro13
         {
             throw new ArgumentNullException(nameof(str));
         }
-        
+
         static void Main(string[] args)
         {
-            var nc = new NameOfNull();
-            nc.Hoge(null);
+            //var nc = new NameOfNull();
+            //nc.Hoge("hoge");
+
+            //string? str = "ABC";
+            //string? str = null;
+            //str ??= "nullです";
+            //WriteLine(str);
+
+            string? str = ".zip";
+            if (str != null && str.EndsWith(".zip"))
+            {
+                WriteLine("拡張子は.zipです。");
+            }
         }
     }
 }
