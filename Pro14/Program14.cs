@@ -6,9 +6,13 @@ namespace Pro14
     {
         static void Main(string[] args)
         {
-            var score = Random.Shared.Next(0, 100);
-            WriteLine($"{nameof(score)}: {score}");
-            WriteLine((score >= 90) ? "優" : (score >= 70) ? "良" : (score >= 50) ? "可" : "不可");
+            //for (int i = 1; i < 6; WriteLine($"{i++}番目のループです。")) ;
+
+            goto THERE;
+            WriteLine("スキップされる");
+
+        THERE:
+            WriteLine("コードが終了");
         }
     }
 }
