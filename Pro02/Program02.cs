@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 
 namespace Pro24
@@ -7,25 +8,26 @@ namespace Pro24
     {
         static async Task Main(string[] args)
         {
-            WriteLine($"1. 開始 (スレッド:{Environment.CurrentManagedThreadId})");
+            //string lang = "Visual Basic";
+            //string lang = "Python";
+            string lang = "Java";
+            switch (lang)
+            {
+                case "C#":
+                case "Visual Basic":
+                case "F#":
+                    WriteLine(".Net対応言語");
+                    break;
 
-            Task task = HeavyWorkAsync();
-            //await HeavyWorkAsync();
+                case "Python":
+                case "Ruby":
+                    WriteLine("スクリプト言語");
+                    break;
 
-            WriteLine($"3. Main側で別の作業中... (スレッド:{Environment.CurrentManagedThreadId})");
-
-            await task;
-
-            WriteLine($"5. すべて終了 (スレッド:{Environment.CurrentManagedThreadId})");
-        }
-
-        static async Task HeavyWorkAsync()
-        {
-            WriteLine($"2. 重い処理を開始 (スレッド:{Environment.CurrentManagedThreadId})");
-
-            await Task.Delay(3000);
-
-            WriteLine($"4. 重い処理が完了 (スレッド:{Environment.CurrentManagedThreadId})");
+                default:
+                    WriteLine("不明");
+                    break;
+            }
         }
     }
 }

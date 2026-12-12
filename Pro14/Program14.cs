@@ -6,13 +6,17 @@ namespace Pro14
     {
         static void Main(string[] args)
         {
-            //for (int i = 1; i < 6; WriteLine($"{i++}番目のループです。")) ;
+            System.Int32 sum = 0;
+            for (int i = 100; i < 201; i++)
+            {
+                if (i % 2 == 0)
+                {
+                    continue;
+                }
+                sum += i;
+            }
 
-            goto THERE;
-            WriteLine("スキップされる");
-
-        THERE:
-            WriteLine("コードが終了");
+            WriteLine($"奇数合計値：{sum}");
         }
     }
 }

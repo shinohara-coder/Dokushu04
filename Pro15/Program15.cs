@@ -6,26 +6,19 @@ namespace Pro15
     {
         static void Main(string[] args)
         {
-            var t1 = new Thread(Count);
-            var t2 = new Thread(Count);
-            var t3 = new Thread(Count);
-
-            t1.Start(1);
-            t2.Start(2);
-            t3.Start(3);
-
-            t1.Join();
-            t2.Join();
-            t3.Join();
-            WriteLine("すべての処理が終了しました。");
-        }
-
-        static void Count(object? n)
-        {
-            for (int i = 0; i < 50; i++)
+            int i = 1;
+            int sum = 0;
+            while (i <= 100)
             {
-                WriteLine($"Thread{n}: {i}");
+                sum += i;
+                if (sum > 1000)
+                {
+                    break;
+                }
+                i++;
             }
+
+            WriteLine($"合計が1000を越えるのは、1～{i}を加算したときです。");
         }
     }
 }
