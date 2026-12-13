@@ -1,4 +1,5 @@
-﻿using static System.Console;
+﻿using System.Text.RegularExpressions;
+using static System.Console;
 
 namespace Pro08
 {
@@ -6,24 +7,15 @@ namespace Pro08
     {
         static void Main(string[] args)
         {
-            var data = new[,]
-            {
-               {10,11,12 },
-               {20,21,22 },
-               {30,31,32 },
-               {40,41,42 }
-            };
+            var str = "初めまして。\nよろしくお願いします。";
+            var rgx = new Regex(@"(?s:^.+)");
+            //var rgx = new Regex(@"^.+",RegexOptions.Singleline);
+            var result = rgx.Matches(str);
 
-            for (int i = 0; i < data.GetLength(0); i++)
+            foreach(Match m in result)
             {
-                for (int j = 0; j < data.GetLength(1); j++)
-                {
-                    Write($"{data[i, j]} ");
-                }
-                WriteLine();
+                WriteLine(m.Value);
             }
-
-            WriteLine(data.Length);
         }
     }
 }

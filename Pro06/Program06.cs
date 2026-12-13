@@ -1,31 +1,22 @@
-﻿using Pro06.Extension;
+﻿using System.Text.RegularExpressions;
 using static System.Console;
 
 namespace Pro06
 {
-    internal class Person
-    {
-        public string FirstName { get; set; } = "";
-        public string LastName { get; set; } = "";
-
-        [Obsolete("代替としてToStringメソッドを利用してください。")]
-        public string Show()
-        {
-            return $"名前は{this.LastName}{this.FirstName}です。";
-        }
-    }
-    
     internal class DelegateMulti
     {
         static void Main(string[] args)
         {
-            Person p = new Person
-            {
-                FirstName = "太郎",
-                LastName = "山田"
-            };
+            var str = "自宅の電話番号は、084-000-0000です。携帯は、080-0000-0000です。";
+            var rgx = new Regex(@"\d{2,4}-\d{2,4}-\d{4}");
+            var result = rgx.Matches(str);
+            WriteLine(result.Count);
+            WriteLine(result[0]);
 
-            WriteLine(p.Show());
+            foreach (Match m in result)
+            {
+                WriteLine($"位置:{m.Index}  長さ:{m.Length}  マッチ文字列:{m.Value}");
+            }
         }
     }
 }
