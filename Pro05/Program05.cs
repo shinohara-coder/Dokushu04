@@ -1,35 +1,19 @@
 ﻿using Pro05;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using static System.Console;
 
 namespace SelfCSharp.Chap09.Priority1
 {
     internal class AsyncStream
     {
-        static async Task Main(string[] args)
+        static void Main(string[] args)
         {
-            var results = fetchAsync();
-            
-            await foreach (var result in results)
+            var tel = new[] { "080-0000-0000", "084-000-0000", "184-0000" };
+            var rgx = new Regex(@"\d{2,4}-\d{2,4}-\d{4}");
+            foreach (var t in tel)
             {
-                Console.WriteLine(result.Substring(0, 500));
-                Console.WriteLine("----------------------");
-            }
-        }
-        private static async IAsyncEnumerable<string> fetchAsync()
-        {
-            var list = new[]
-            {
-                "https://www.microsoft.com/ja-jp",
-                "https://www.mitsubishicorp.com/jp/ja/",
-                "https://www.nintendo.com/jp/index.html"
-            };
-
-            var client = new HttpClient();
-            foreach (var url in list)
-            {
-                var result = await client.GetStringAsync(url);
-                yield return result;
+                WriteLine(rgx.IsMatch(t) ? t : "アンマッチ");
             }
         }
     }

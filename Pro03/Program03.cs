@@ -1,23 +1,32 @@
-﻿using System.Globalization;
+﻿using IronPython.Runtime.Operations;
+using System.Globalization;
 using static System.Console;
 
 namespace SelfCSharp.Chap09.Priority1
 {
     internal class Program
     {
-        static async Task Main(string[] args)
+        static void Main(string[] args)
         {
-            WriteLine("計算を依頼します...");
+            //var str = "叱る";
+            //var strInfo = new StringInfo(str);
+            //WriteLine(strInfo.LengthInTextElements);
 
-            int result = await GetDataAsync();
+            //var str = "WINGS2号";
+            //WriteLine(str.Any(ch => char.IsDigit(ch)));
 
-            WriteLine($"受け取った結果: {result}");
-        }
+            //var str4 = "うめ,もも,さくら,あんず";
+            //var result4 = str4.Split(',', 3);
+            //WriteLine(string.Join("&", result4));
 
-        static async Task<int> GetDataAsync()
-        {
-            await Task.Delay(2000);
-            return 100;
+            //var str5 = "うめ\t\tもも\tすもも\tあんず";
+            //var result5 = str5.Split('\t');
+            //var result5 = str5.Split('\t',StringSplitOptions.RemoveEmptyEntries);
+            //WriteLine(string.Join("&", result5));
+
+            //WriteLine(string.Format("指数（大文字）:{0:E1}", 12345));
+            var price = 12345;
+            WriteLine($"価格：{price:c}");
         }
     }
 }
