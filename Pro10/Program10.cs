@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.Text.RegularExpressions;
 
 namespace Pro10
 {
@@ -6,21 +7,16 @@ namespace Pro10
     {
         static void Main(string[] args)
         {
-            var value = 10.0;
-            string name = "田中";
-            WriteLine($"こんにちは{name}さん！");
-            Nullable<int> i = null;
-            var data = new[,]
-            {
-                {1,2,3,4 },
-                {11,12,13,14 },
-                {21,22,23,24 }
-            };
+            var tags = "<p><strong>WINGS</strong>サイト<a href='index.html'><img src='wings.jpg'></img></a></p>";
+            //var rgx = new Regex(@"<.+>");
+            var rgx = new Regex(@"<.+?>");
 
-            var jagged = new int[3][];
-            jagged[0] = new[] { 2, 3, 5 };
-            jagged[1] = new[] { 1, 2 };
-            jagged[0] = new[] { 10, 11, 12, 13 };
+            var result = rgx.Matches(tags);
+
+            foreach (Match m in result)
+            {
+                WriteLine(m.Value);
+            }
         }
     }
 }

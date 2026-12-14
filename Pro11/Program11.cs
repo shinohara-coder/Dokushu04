@@ -1,6 +1,7 @@
 ﻿global using static System.Console;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Pro12
 {
@@ -8,26 +9,14 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            var result = "";
-            Stopwatch st1 = new Stopwatch();
-            Stopwatch st2 = new Stopwatch();
-            st1.Start();
-            for (System.Int32 i = 0; i < 1e+5; i++)
+            var str = "電話番号は、084-000-0000です。";
+            var rgx = new Regex(@"(?<area>\d{2,4})-(?<city>\d{2,4})-(?<local>\d{4})");
+            var match = rgx.Match(str);
+            if (match.Success)
             {
-                result += "いろは";
+                var gp = match.Groups;
+                WriteLine($"市外：{gp["area"].Value}\n市内：{gp["city"].Value}\n加入者：{gp["local"].Value}");
             }
-            st1.Stop();
-            WriteLine($"文字列連結1：{st1.Elapsed}");
-
-            var builder = new StringBuilder();
-            st2.Start();
-            for (int i = 0; i < 1e+5; i++)
-            {
-                builder.Append("いろは");
-            }
-            var result2 = builder.ToString();
-            st2.Stop();
-            WriteLine($"文字列連結2：{st2.Elapsed}");
         }
     }
 }

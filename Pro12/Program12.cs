@@ -1,5 +1,6 @@
 ﻿global using static System.Console;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Pro12
 {
@@ -7,13 +8,15 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            //System.String? str = null;
-            //str ??= "権兵衛";
-            //WriteLine(str);
+            var str = "<p>サポートサイト<a href='https://www.wings.msn.to/'>https://www.wings.msn.to/</a></p>";
+            //var rgx = new Regex(@"<a href='(.+?)'>\1</a>");
+            var rgx = new Regex(@"<a href='(?<url>.+?)'>\k<url></a>");
 
-            string? value = null;
-            WriteLine(value ?? "規定値");
-            WriteLine(value == null ? "規定値" : value);
+            var match = rgx.Match(str);
+            if (match.Success)
+            {
+                WriteLine(match.Value);
+            }
         }
     }
 }
