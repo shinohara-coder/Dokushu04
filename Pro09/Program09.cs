@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.Text.RegularExpressions;
 
 namespace Pro08
 {
@@ -8,21 +9,16 @@ namespace Pro08
     {
         static void Main(string[] args)
         {
-            var jagged = new int[4][];
-            jagged[0] = new[] { 10, 11, 12, 13 };
-            jagged[1] = new[] { 20, 21 };
-            jagged[2] = new[] { 30, 31, 32 };
-            jagged[3] = new[] { 40, 41, 42, 43, 44 };
+            var str = "仕事用はwings@example.comです。プライベート用はYAMA@example.comです。";
+            //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
+            //var rgx = new Regex(@"(?i)([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*)");
+            //var rgx = new Regex(@"(?i:([a-z0-9.!#$%&'*+/=?^_{|}~-]+))@([a-z0-9-]+(\.[a-z0-9-]+)*)");
+            var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@(?-i)([a-z0-9-]+(\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
 
-            WriteLine(jagged.Rank);
-
-            for (int i = 0; i < jagged.Length; i++)
+            var result = rgx.Matches(str);
+            foreach(Match m in result)
             {
-                for (int j = 0; j < jagged[i].Length; j++)
-                {
-                    Write($"{jagged[i][j]} ");
-                }
-                WriteLine();
+                WriteLine(m.Value);
             }
         }
     }
