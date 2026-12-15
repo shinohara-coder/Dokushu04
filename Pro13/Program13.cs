@@ -11,7 +11,7 @@ namespace Pro13
             //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*)",
             //    RegexOptions.IgnoreCase);
 
-            var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
+            var rgx = new Regex(@"(?<gp1>[a-z0-9.!#$%&'*+/=?^_{|}~-]+)@(?<gp2>[a-z0-9-]+(?<gp3>\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture);
             //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
 
             var result = rgx.Matches(msg);
