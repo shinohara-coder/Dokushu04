@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.Text.RegularExpressions;
 
 namespace Pro14
 {
@@ -6,17 +7,17 @@ namespace Pro14
     {
         static void Main(string[] args)
         {
-            System.Int32 sum = 0;
-            for (int i = 100; i < 201; i++)
+            var str = "電話番号は、084-000-0000です。";
+            //var rgx = new Regex(@"(\d{2,4})-(\d{2,4})-(\d{4})");
+            var rgx = new Regex(@"(?<area>\d{2,4})-(?<city>\d{2,4})-(?<local>\d{4})", RegexOptions.ExplicitCapture);
+            var match = rgx.Match(str);
+            if (match.Success)
             {
-                if (i % 2 == 0)
-                {
-                    continue;
-                }
-                sum += i;
+                var gp = match.Groups;
+                Console.WriteLine($"市外局番：{gp[1]}");
+                Console.WriteLine($"市内局番：{gp[2]}");
+                Console.WriteLine($"加入者番号：{gp[3]}");
             }
-
-            WriteLine($"奇数合計値：{sum}");
         }
     }
 }

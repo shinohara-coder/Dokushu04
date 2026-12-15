@@ -1,28 +1,33 @@
 ﻿global using static System.Console;
+using System.Text.RegularExpressions;
 
 namespace Pro13
 {
     internal class NameOfNull
     {
-        internal void Hoge(string? str)
-        {
-            throw new ArgumentNullException(nameof(str));
-        }
-
         static void Main(string[] args)
         {
-            //var nc = new NameOfNull();
-            //nc.Hoge("hoge");
+            var msg = "仕事用はwings@example.comです。プライベート用はYAMA@example.comです。";
+            //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*)",
+            //    RegexOptions.IgnoreCase);
 
-            //string? str = "ABC";
-            //string? str = null;
-            //str ??= "nullです";
-            //WriteLine(str);
+            var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
+            //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
 
-            string? str = ".zip";
-            if (str != null && str.EndsWith(".zip"))
+            var result = rgx.Matches(msg);
+            int count = 0;
+            foreach (Match m in result)
             {
-                WriteLine("拡張子は.zipです。");
+                foreach (Group sub in m.Groups)
+                {
+                    WriteLine(sub.Value);
+                }
+
+                if (++count >= result.Count)
+                {
+                    break;
+                }
+                WriteLine("\n");
             }
         }
     }
