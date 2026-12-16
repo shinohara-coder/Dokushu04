@@ -1,6 +1,5 @@
 ﻿global using static System.Console;
-using System.ComponentModel.DataAnnotations;
-using System.Runtime.Serialization;
+using System.Text.RegularExpressions;
 
 namespace Pro24
 {
@@ -8,26 +7,10 @@ namespace Pro24
     {
         static async Task Main(string[] args)
         {
-            //string lang = "Visual Basic";
-            //string lang = "Python";
-            string lang = "Java";
-            switch (lang)
-            {
-                case "C#":
-                case "Visual Basic":
-                case "F#":
-                    WriteLine(".Net対応言語");
-                    break;
+            var str = "サポートサイトはhttps://wings.msn.to/です。";
+            var rgx = new Regex(@"http(s)?://([\w-]+\.)+[\w-]+(/[a-z_0-9-./?%&=]*)?", RegexOptions.IgnoreCase);
 
-                case "Python":
-                case "Ruby":
-                    WriteLine("スクリプト言語");
-                    break;
-
-                default:
-                    WriteLine("不明");
-                    break;
-            }
+            WriteLine(rgx.Replace(str, "<a href='$0'>$0</a>"));
         }
     }
 }
