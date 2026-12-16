@@ -9,11 +9,19 @@ namespace SelfCSharp.Chap09.Priority1
     {
         static void Main(string[] args)
         {
-            var tel = new[] { "080-0000-0000", "084-000-0000", "184-0000" };
-            var rgx = new Regex(@"\d{2,4}-\d{2,4}-\d{4}");
-            foreach (var t in tel)
+            //WriteLine(DateTime.Now);
+            //WriteLine(DateTime.Today);
+
+            DateTime dt = default;
+            //WriteLine(dt);
+            var str = "2026/12/17 8:5:3";
+            if (DateTime.TryParse(str, out dt))
             {
-                WriteLine(rgx.IsMatch(t) ? t : "アンマッチ");
+                WriteLine(dt);
+            }
+            else
+            {
+                WriteLine("日付変換失敗");
             }
         }
     }
