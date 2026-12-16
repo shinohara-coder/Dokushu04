@@ -1,7 +1,7 @@
 ﻿global using static System.Console;
 using System.Text.RegularExpressions;
 
-namespace Pro23
+namespace Pro01
 {
     internal class Program
     {
