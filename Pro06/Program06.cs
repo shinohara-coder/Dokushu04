@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Globalization;
+using System.Text.RegularExpressions;
 using static System.Console;
 
 namespace Pro06
@@ -7,16 +8,26 @@ namespace Pro06
     {
         static void Main(string[] args)
         {
-            var str = "自宅の電話番号は、084-000-0000です。携帯は、080-0000-0000です。";
-            var rgx = new Regex(@"\d{2,4}-\d{2,4}-\d{4}");
-            var result = rgx.Matches(str);
-            WriteLine(result.Count);
-            WriteLine(result[0]);
+            //var str = "20261218075648";
+            //var formats = new[] { "yyyyMMddHHmmss", "yyyy/MM/dd HHmmss" };
+            //DateTime dt = DateTime.ParseExact(str, formats, new CultureInfo("ja-JP"), DateTimeStyles.AdjustToUniversal);
 
-            foreach (Match m in result)
-            {
-                WriteLine($"位置:{m.Index}  長さ:{m.Length}  マッチ文字列:{m.Value}");
-            }
+            //WriteLine(dt);
+
+            //var dt = DateTime.Now;
+            //WriteLine($"{dt.Year}年{dt.Month}月{dt.Day}日({dt.DayOfWeek}) {dt.Hour}時{dt.Minute}分{dt.Second}秒{dt.Millisecond}ミリ秒");
+            //WriteLine($"経過時間：{dt.Ticks} 年初から{dt.DayOfYear}日目");
+
+            //var culture = new CultureInfo("en-US");
+            //WriteLine(dt.ToString("F", culture));
+            //WriteLine(dt.ToString("ggyy/MM/dd (ddd) tt hh:mm:ss",culture));
+            //WriteLine(dt.ToLongDateString());
+            //WriteLine(dt.ToLongTimeString());
+
+            var dt = DateTime.Now;
+            var cal = new CultureInfo("ja-JP");
+            cal.DateTimeFormat.Calendar = new JapaneseCalendar();
+            WriteLine(dt.ToString("ggyy年MM月dd日 (dddd) HH:mm:ss", cal));
         }
     }
 }

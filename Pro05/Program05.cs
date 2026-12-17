@@ -14,7 +14,7 @@ namespace SelfCSharp.Chap09.Priority1
 
             DateTime dt = default;
             //WriteLine(dt);
-            var str = "2026/12/17 8:5:3";
+            var str = "2026-12-17 8:5:3";
             if (DateTime.TryParse(str, out dt))
             {
                 WriteLine(dt);
