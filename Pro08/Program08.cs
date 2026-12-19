@@ -7,15 +7,13 @@ namespace Pro08
     {
         static void Main(string[] args)
         {
-            var str = "初めまして。\nよろしくお願いします。";
-            var rgx = new Regex(@"(?s:^.+)");
-            //var rgx = new Regex(@"^.+",RegexOptions.Singleline);
-            var result = rgx.Matches(str);
-
-            foreach(Match m in result)
-            {
-                WriteLine(m.Value);
-            }
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
+            //using (var writer = new StreamWriter(filePath, true))
+            //{
+            //    writer.Write(DateTime.Now + "\r\n");
+            //}
+            var lines = new[] { "2021/12/31 23:59:59", "2022/01/01 06:15:30","2026/12/19 20:58:53" };
+            File.WriteAllLines(filePath, lines);
         }
     }
 }

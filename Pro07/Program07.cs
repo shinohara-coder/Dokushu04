@@ -9,21 +9,15 @@ namespace Pro07
     {
         static void Main(string[] args)
         {
-            var str = "自宅の電話番号は、084-000-0000です。携帯は、080-0000-0000です。";
-            var rgx = new Regex(@"(\d{2,4})-(\d{2,4})-(\d{4})");
-            var results = rgx.Matches(str);
+            //var dt = new DateTime(2026, 12, 19, 20, 15, 2);
+            //var span = new TimeSpan(100, 16, 45, 23);
+            //WriteLine(dt.Add(span));
 
-            foreach (Match m in results)
-            {
-                WriteLine($"位置:{m.Index} 長さ：{m.Length} マッチ文字列：{m.Value}");
-
-                foreach(Group g in m.Groups)
-                {
-                    WriteLine($"位置:{g.Index} 長さ:{g.Length} マッチ文字列{g.Value}");
-                }
-                WriteLine();
-            }
-            
+            var dt1 = DateTime.Now;
+            var dt2 = new DateTime(1946, 2, 22, 15, 25, 56);
+            var sub = dt1.Subtract(dt2);
+            WriteLine(sub.ToString("G"));
+            WriteLine(sub.ToString(@"ddddd\.hh\:mm\:ss"));
         }
     }
 }
