@@ -7,13 +7,17 @@ namespace Pro08
     {
         static void Main(string[] args)
         {
-            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
-            //using (var writer = new StreamWriter(filePath, true))
-            //{
-            //    writer.Write(DateTime.Now + "\r\n");
-            //}
-            var lines = new[] { "2021/12/31 23:59:59", "2022/01/01 06:15:30","2026/12/19 20:58:53" };
-            File.WriteAllLines(filePath, lines);
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\Chap07\ConstractorStatic.cs";
+            var file = new FileInfo(filePath);
+
+            //WriteLine(file.Exists);
+            //WriteLine(file.Name);
+            //WriteLine(file.DirectoryName);
+
+            WriteLine(file.IsReadOnly);
+            WriteLine(file.LastAccessTime);
+            WriteLine(file.LastWriteTime);
+            WriteLine(file.Length);
         }
     }
 }
