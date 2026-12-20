@@ -1,4 +1,5 @@
 ﻿global using static System.Console;
+using System.Numerics;
 using System.Text.RegularExpressions;
 
 namespace Pro10
@@ -7,15 +8,29 @@ namespace Pro10
     {
         static void Main(string[] args)
         {
-            var tags = "<p><strong>WINGS</strong>サイト<a href='index.html'><img src='wings.jpg'></img></a></p>";
-            //var rgx = new Regex(@"<.+>");
-            var rgx = new Regex(@"<.+?>");
+            #region コメントアウト
+            //WriteLine(Math.Round(1234.56, MidpointRounding.AwayFromZero));
 
-            var result = rgx.Matches(tags);
+            //var rn = new Random();
+            //for(var i = 0; i < 10; i++)
+            //{
+            //    WriteLine(rn.NextDouble());
+            //}
 
-            foreach (Match m in result)
+            //var data = new byte[5];
+            //rn.NextBytes(data);
+            //foreach (var b in data)
+            //{
+            //    WriteLine(b);
+            //}
+            #endregion
+
+            //long result = 1;
+            BigInteger result = 1;
+            for (var i = 1; i < 26; i++)
             {
-                WriteLine(m.Value);
+                result *= i;
+                WriteLine(result);
             }
         }
     }
