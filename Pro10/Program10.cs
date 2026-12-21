@@ -1,5 +1,6 @@
 ﻿global using static System.Console;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
 namespace Pro10
@@ -60,11 +61,35 @@ namespace Pro10
             //    WriteLine(v);
             #endregion
 
-            var list = new[] { 10, 20, 30, 40, 50, 60 };
+            #region コメントアウト3
+            //var list = new[] { 10, 20, 30, 40, 50, 60 };
 
-            var sp = new Span<int>(list, 2, 3);
-            sp[1] = 999;
+            //var sp = new Span<int>(list, 2, 3);
+            //var sp = list.AsSpan(2, 3);
+            //sp[1] = 999;
 
+
+            //var str = "WINGSプロジェクト";
+            //var sp = str.AsSpan(5, 5);
+
+            //unsafe
+            //{
+            //    int* list = stackalloc int[5];
+            //    list[0] = 1;
+            //    list[1] = 2;
+            //    list[2] = 3;
+            //    list[99] = 100;
+            //}
+
+
+            //Span<int> list = stackalloc[] { 10, 20, 30, 40, 50 };
+            //list[99] = 100;
+            #endregion
+
+            var str1 = "となりのきゃくはよくきゃくくうきゃくだ";
+            WriteLine(str1.LastIndexOf("きゃく"));
+
+            WriteLine(string.Format("{0}の気温は{1}です。", "弘前", 15.156));
         }
     }
 }
