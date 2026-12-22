@@ -9,13 +9,20 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            var str = "電話番号は、084-000-0000です。";
-            var rgx = new Regex(@"(?<area>\d{2,4})-(?<city>\d{2,4})-(?<local>\d{4})");
-            var match = rgx.Match(str);
-            if (match.Success)
+            var rgx = new Regex(@"http(s)?://([\w-]+\.)+[\w-]+(/[a-z_0-9-./?%&=]*)?",
+                RegexOptions.IgnoreCase);
+
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
+            using(var reader=new StreamReader(filePath))
             {
-                var gp = match.Groups;
-                WriteLine($"市外：{gp["area"].Value}\n市内：{gp["city"].Value}\n加入者：{gp["local"].Value}");
+                while (!reader.EndOfStream)
+                {
+                    var result = rgx.Matches(reader.ReadLine());
+                    foreach(Match m in result)
+                    {
+                        WriteLine(m.Value);
+                    }
+                }
             }
         }
     }

@@ -89,7 +89,15 @@ namespace Pro10
             var str1 = "となりのきゃくはよくきゃくくうきゃくだ";
             WriteLine(str1.LastIndexOf("きゃく"));
 
-            WriteLine(string.Format("{0}の気温は{1}です。", "弘前", 15.156));
+            WriteLine(string.Format("{0}の気温は{1:00.0}です。", "弘前", 15.156));
+
+            var str2 = "ボクの名前は太郎です。";
+            WriteLine(str2.Replace("ボク", "私"));
+
+            var dt = DateTime.Now;
+            WriteLine(dt.AddDays(5).AddHours(4).ToString());
+
+
         }
     }
 }
