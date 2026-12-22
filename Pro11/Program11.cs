@@ -13,12 +13,12 @@ namespace Pro12
                 RegexOptions.IgnoreCase);
 
             var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
-            using(var reader=new StreamReader(filePath))
+            using (var reader = new StreamReader(filePath))
             {
                 while (!reader.EndOfStream)
                 {
                     var result = rgx.Matches(reader.ReadLine());
-                    foreach(Match m in result)
+                    foreach (Match m in result)
                     {
                         WriteLine(m.Value);
                     }

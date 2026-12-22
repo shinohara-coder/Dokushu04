@@ -8,14 +8,27 @@ namespace Pro12
     {
         static void Main(string[] args)
         {
-            var str = "<p>サポートサイト<a href='https://www.wings.msn.to/'>https://www.wings.msn.to/</a></p>";
-            //var rgx = new Regex(@"<a href='(.+?)'>\1</a>");
-            var rgx = new Regex(@"<a href='(?<url>.+?)'>\k<url></a>");
+            #region comment out1
+            //foreach(var str in args)
+            //{
+            //    WriteLine(str);
+            //}
 
-            var match = rgx.Match(str);
-            if (match.Success)
+            //WriteLine(Math.Pow(5, 3));
+            //WriteLine(Math.Abs(-12));
+            //var array = new[] { 105, 18, 25, 30 };
+            //array.Sort();
+            //for(int i = 0; i < array.Length; i++)
+            //{
+            //    WriteLine(array[i]);
+            //}
+            #endregion
+
+            var filePath = @"C:\softcreate\独習C#\sample\SelfCSharp\data.log";
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            using (var writer = new StreamWriter(filePath, true, Encoding.GetEncoding("Shift-JIS")))
             {
-                WriteLine(match.Value);
+                writer.WriteLine(args);
             }
         }
     }

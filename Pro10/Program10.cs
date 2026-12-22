@@ -86,18 +86,21 @@ namespace Pro10
             //list[99] = 100;
             #endregion
 
-            var str1 = "となりのきゃくはよくきゃくくうきゃくだ";
-            WriteLine(str1.LastIndexOf("きゃく"));
+            //var str1 = "となりのきゃくはよくきゃくくうきゃくだ";
+            //WriteLine(str1.LastIndexOf("きゃく"));
 
-            WriteLine(string.Format("{0}の気温は{1:00.0}です。", "弘前", 15.156));
+            //WriteLine(string.Format("{0}の気温は{1:00.0}です。", "弘前", 15.156));
 
-            var str2 = "ボクの名前は太郎です。";
-            WriteLine(str2.Replace("ボク", "私"));
+            //var str2 = "ボクの名前は太郎です。";
+            //WriteLine(str2.Replace("ボク", "私"));
 
-            var dt = DateTime.Now;
-            WriteLine(dt.AddDays(5).AddHours(4).ToString());
+            //var dt = DateTime.Now;
+            //WriteLine(dt.Add(new TimeSpan(5, 4, 0, 0)));
 
+            var dt1 = new DateTime(2020, 02, 13);
+            var dt2 = new DateTime(2022, 08, 04);
 
+            WriteLine(dt2.Subtract(dt1).Days);
         }
     }
 }
