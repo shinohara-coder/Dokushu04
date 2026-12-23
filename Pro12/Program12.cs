@@ -24,12 +24,23 @@ namespace Pro12
             //}
             #endregion
 
-            var filePath = @"C:\softcreate\独習C#\sample\SelfCSharp\data.log";
+            #region comment out 2
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             using (var writer = new StreamWriter(filePath, true, Encoding.GetEncoding("Shift-JIS")))
             {
-                writer.WriteLine(args);
+                writer.WriteLine(string.Join(",", args));
             }
+            #endregion
+
+            var list = new List<string>()
+            {
+                "あいうえお",
+                "かきくけこ",
+                "さしすせそ"
+            };
+
+            list.ForEach(s => WriteLine(s));
         }
     }
 }
