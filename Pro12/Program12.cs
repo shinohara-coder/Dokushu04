@@ -6,6 +6,11 @@ namespace Pro12
 {
     internal class LockBasicBad
     {
+        static void PrintList<T>(List<T> list)
+        {
+            WriteLine(String.Join(", ", list.ToArray()));
+        }
+
         static void Main(string[] args)
         {
             #region comment out1
@@ -24,7 +29,7 @@ namespace Pro12
             //}
             #endregion
 
-            #region comment out 2
+            #region comment out2
             //var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
             //Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             //using (var writer = new StreamWriter(filePath, true, Encoding.GetEncoding("Shift-JIS")))
@@ -55,20 +60,44 @@ namespace Pro12
             //}
             #endregion
 
+            #region comment out3
+            //var list = new List<string>();
+            //list.Add("バラ");
+            //list.Add("ひまわり");
+            //list.Add("バラ");
 
-            var list = new List<string>();
-            list.Add("バラ");
-            list.Add("ひまわり");
-            list.Add("バラ");
+            //var enu = list.GetEnumerator();
+            //while (enu.MoveNext())
+            //{
+            //    WriteLine(enu.Current);
+            //}
 
-            var enu = list.GetEnumerator();
-            while (enu.MoveNext())
-            {
-                WriteLine(enu.Current);
-            }
+            //WriteLine(enu.MoveNext());
+            //WriteLine(enu.Current);
+            #endregion
 
-            WriteLine(enu.MoveNext());
-            WriteLine(enu.Current);
+            
+
+            var list = new List<int> { 10, 15, 30, 60 };
+            var list2 = new List<int> { 1, 5, 3, 6 };
+
+            list.Insert(2, 7);
+            list.Add(120);
+
+            list.ForEach(i => WriteLine(i));
+            list.Remove(60);
+
+            list.AddRange(list2);
+            PrintList(list);
+
+            PrintList(list.GetRange(2, 4));
+
+            list.Reverse();
+            PrintList(list);
+
+            var ary = new int[3];
+            list.CopyTo(2, ary, 0, 3);
+            WriteLine(String.Join(", ", ary));
         }
     }
 }
