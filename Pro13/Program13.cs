@@ -3,31 +3,41 @@ using System.Text.RegularExpressions;
 
 namespace Pro13
 {
+
     internal class NameOfNull
     {
+        static void PrintList<T>(LinkedList<T> list, StreamWriter writer)
+        {
+            writer.WriteLine(String.Join(",", list.ToArray()));
+        }
+
         static void Main(string[] args)
         {
-            var msg = "仕事用はwings@example.comです。プライベート用はYAMA@example.comです。";
-            //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*)",
-            //    RegexOptions.IgnoreCase);
+            var animals = new[] { "とら", "うさぎ", "たつ" };
+            LinkedList<string>? list = new LinkedList<string>(animals);
 
-            var rgx = new Regex(@"(?<gp1>[a-z0-9.!#$%&'*+/=?^_{|}~-]+)@(?<gp2>[a-z0-9-]+(?<gp3>\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture);
-            //var rgx = new Regex(@"([a-z0-9.!#$%&'*+/=?^_{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)*)", RegexOptions.IgnoreCase);
-
-            var result = rgx.Matches(msg);
-            int count = 0;
-            foreach (Match m in result)
+            var filePath = @"C:\softcreate\独習C#\sample\SelfCSharp\data.log";
+            using (var writer = new StreamWriter(filePath, true))
             {
-                foreach (Group sub in m.Groups)
-                {
-                    WriteLine(sub.Value);
-                }
+                //PrintList(list, writer);
 
-                if (++count >= result.Count)
-                {
-                    break;
-                }
-                WriteLine("\n");
+                writer.WriteLine(list.Count);
+                writer.WriteLine(list.Contains("とら"));
+
+                list.AddFirst("ねずみ");
+                list.AddLast("いのしし");
+                list.AddBefore(list.Last, "いぬ");
+                list.AddAfter(list.First, "うし");
+                PrintList(list, writer);
+
+                list.Remove("たつ");
+                list.RemoveLast();
+                PrintList(list, writer);
+
+                var node = list.First;
+                list.Remove(node);
+                list.AddLast(node);
+                PrintList(list, writer);
             }
         }
     }

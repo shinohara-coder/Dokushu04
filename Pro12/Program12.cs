@@ -84,7 +84,8 @@ namespace Pro12
             list.Insert(2, 7);
             list.Add(120);
 
-            list.ForEach(i => WriteLine(i));
+            //list.ForEach(i => WriteLine(i));
+            PrintList(list);
             list.Remove(60);
 
             list.AddRange(list2);
