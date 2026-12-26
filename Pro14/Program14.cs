@@ -1,5 +1,6 @@
 ﻿global using static System.Console;
 using System.Text.RegularExpressions;
+using static IronPython.Modules._ast;
 
 namespace Pro14
 {
@@ -7,16 +8,28 @@ namespace Pro14
     {
         static void Main(string[] args)
         {
-            var str = "電話番号は、084-000-0000です。";
-            //var rgx = new Regex(@"(\d{2,4})-(\d{2,4})-(\d{4})");
-            var rgx = new Regex(@"(?<area>\d{2,4})-(?<city>\d{2,4})-(?<local>\d{4})", RegexOptions.ExplicitCapture);
-            var match = rgx.Match(str);
-            if (match.Success)
+            var s = new Stack<int>();
+            s.Push(10);
+            s.Push(15);
+            s.Push(30);
+            s.Push(60);
+
+            foreach (var v in s)
             {
-                var gp = match.Groups;
-                Console.WriteLine($"市外局番：{gp[1]}");
-                Console.WriteLine($"市内局番：{gp[2]}");
-                Console.WriteLine($"加入者番号：{gp[3]}");
+                WriteLine(v);
+            }
+
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
+            using (var writer = new StreamWriter(filePath, true))
+            {
+                writer.WriteLine("------------------------");
+                writer.WriteLine(s.Count);
+                writer.WriteLine(s.Contains(30));
+                writer.WriteLine(s.Pop());
+                writer.WriteLine(s.Peek());
+                writer.WriteLine(s.Pop());
+
+                writer.WriteLine(String.Join(", ", s.ToArray()));
             }
         }
     }

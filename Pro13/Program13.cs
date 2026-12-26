@@ -16,7 +16,7 @@ namespace Pro13
             var animals = new[] { "とら", "うさぎ", "たつ" };
             LinkedList<string>? list = new LinkedList<string>(animals);
 
-            var filePath = @"C:\softcreate\独習C#\sample\SelfCSharp\data.log";
+            var filePath = @"C:\Learning_Programming\独習C#\sample\SelfCSharp\data.log";
             using (var writer = new StreamWriter(filePath, true))
             {
                 //PrintList(list, writer);
